@@ -1,62 +1,103 @@
-# iiko MCP — ИИ-помощник для ресторана на iiko
-
-Спросите Claude (или другой ИИ-ассистент с поддержкой MCP) о своём ресторане обычными словами:
-
-> «Какая была выручка вчера по точкам и где упал средний чек?»
-> «Какие блюда тянут фудкост вверх в этом месяце?»
-> «Кто удалял блюда без списания на прошлой неделе?»
-> «Какие продукты подорожали у поставщиков?»
-
-Сервер подключается к **iikoServer** (бэк-офис iiko, iikoOffice/iikoChain) и **только читает** данные:
-продажи, фудкост, удаления и скидки, кассовые смены, закупки, остатки и ваши сохранённые отчёты iikoOffice.
-
-Бесплатно, открытый код (Apache-2.0; лицензии встроенных библиотек — в `THIRD_PARTY_NOTICES.md`). Неофициальный проект, не связан с компанией iiko.
-Сделано в [jeCheck](https://jecheck.io) — сервисе контроля стандартов для ресторанных сетей.
-
-**Быстрее всего:** в Claude откройте Настройки → Коннекторы → «Добавить свой коннектор» и вставьте
-`https://iiko-mcp.jecheck.io/mcp` — работает в браузере и на телефоне, ничего не нужно устанавливать.
-Подробная инструкция — на странице [jecheck.io/iiko-mcp](https://jecheck.io/iiko-mcp).
+# iiko MCP — AI assistant for restaurants on iiko and Syrve
 
 [![ci](https://github.com/jecheck-io/iiko-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/jecheck-io/iiko-mcp/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-## Что умеет
+**English** · [Русский](README.ru.md)
 
-| Инструмент | Что делает |
+Ask Claude (or any AI assistant that supports MCP) about your restaurant in plain words:
+
+> "What were yesterday's sales by location, and where did the average check drop?"
+> "Which dishes push food cost up this month?"
+> "Who voided dishes without a write-off last week?"
+> "Which products got more expensive from suppliers?"
+
+The server connects to **iikoServer** — the back office behind iikoOffice / iikoChain, sold as **Syrve**
+(Syrve Office, Syrve Server) outside the CIS — and **only reads** data: sales, food cost, voids and discounts,
+cash shifts, purchases, stock and your saved OLAP reports. iiko and Syrve share the same server API.
+
+Free and open source (Apache-2.0; bundled library licences are in `THIRD_PARTY_NOTICES.md`).
+Unofficial project, not affiliated with iiko or Syrve. Made by [jeCheck](https://jecheck.io) — standards
+control for restaurant chains.
+
+**Fastest way:** in Claude open Settings → Connectors → "Add custom connector" and paste
+`https://iiko-mcp.jecheck.io/mcp`. Works in the browser and on your phone, nothing to install.
+Step-by-step guide: [jecheck.io/en/iiko-mcp](https://jecheck.io/en/iiko-mcp) · for Syrve:
+[jecheck.io/en/syrve-mcp](https://jecheck.io/en/syrve-mcp).
+
+## Tools
+
+| Tool | What it does |
 |---|---|
-| `restaurant_info` | Сервер, сегодняшняя дата, список точек и складов |
-| `sales_summary` | Выручка, чеки, средний чек, гости, скидки, себестоимость, фудкост; разрезы по точкам, дням, часам, официантам, типам заказа |
-| `sales_compare` | Сравнение с прошлым периодом или прошлым годом, по точкам и группам |
-| `top_dishes` | Лучшие и худшие блюда по выручке, количеству, прибыли, фудкосту |
-| `food_cost` | Фудкост по группам, блюдам, точкам; предупреждает о блюдах без себестоимости |
-| `payments` | Выручка по типам оплат |
-| `voids_and_discounts` | Удаления блюд (кто авторизовал, с причиной и без), скидки по кассирам, возвраты чеков |
-| `cash_shifts` | Кассовые смены: наличные, карты, внесения/изъятия, расхождения, подозрительные смены |
-| `purchases` | Закупки по поставщикам и продуктам, рост закупочных цен, акты списания |
-| `stock` | Остатки по складам, отрицательные остатки |
-| `saved_reports`, `run_saved_report` | Ваши сохранённые OLAP-отчёты iikoOffice — запуск по названию за любой период |
-| `olap_fields`, `olap_report` | Любой OLAP-отчёт, как в iikoOffice |
+| `restaurant_info` | Server, today's date, locations and stores |
+| `sales_summary` | Sales, checks, average check, guests, discounts, cost, food cost; by location, day, hour, waiter, order type |
+| `sales_compare` | Compare with the previous period or last year, by location and group |
+| `top_dishes` | Best and worst dishes by sales, quantity, profit, food cost |
+| `food_cost` | Food cost by group, dish, location; warns about dishes without a cost price |
+| `payments` | Sales by payment type |
+| `voids_and_discounts` | Voided dishes (who authorised, with or without a reason), discounts by cashier, returned checks |
+| `cash_shifts` | Cash shifts: cash, cards, pay-ins/outs, differences, suspicious shifts |
+| `purchases` | Purchases by supplier and product, purchase price increases, write-off acts |
+| `stock` | Stock by store, negative balances |
+| `saved_reports`, `run_saved_report` | Your saved iikoOffice / Syrve Office OLAP reports — run by name for any period |
+| `olap_fields`, `olap_report` | Any OLAP report, as in iikoOffice / Syrve Office |
 
-Готовые сценарии (промпты): утренний отчёт управляющего, итоги недели по точкам, разбор фудкоста за месяц,
-проверка на потери и злоупотребления, сравнение точек.
+Ready-made prompts: manager's morning report, weekly review by location, monthly food cost review,
+loss and abuse check, location comparison. The prompts are in Russian for now; the tools answer in the
+language you ask in.
 
-## Установка
+## Install
 
-### Claude Desktop — в один клик
+### Claude in the browser and on the phone — cloud, no install
 
-1. Скачайте `iiko-mcp-x.y.z.mcpb` со страницы [Releases](https://github.com/jecheck-io/iiko-mcp/releases/latest).
-2. Откройте файл двойным щелчком — Claude Desktop предложит установить расширение.
-3. Введите адрес сервера iiko (как в iikoOffice, например `https://my-rest.iiko.it`), логин, пароль и часовой пояс.
+In claude.ai: **Settings → Connectors → Add custom connector**, URL `https://iiko-mcp.jecheck.io/mcp`.
+A sign-in page opens: your iiko / Syrve server address, login and password. After that the connector works
+in the browser and in the Claude mobile app.
 
-Пароль хранится в системном хранилище секретов и отправляется только на ваш сервер iiko.
+How it works:
+- **No sign-up and no database.** After the sign-in check, the credentials (address, login, SHA1 of the
+  password) are encrypted with the service key (AES-256-GCM) and live only inside the token held by the
+  AI client. The server keeps nothing. Access tokens live 1 hour, refresh tokens 90 days, each refresh token
+  works once.
+- **Known clients only.** The sign-in code is sent only to Claude, ChatGPT and apps on your own computer —
+  a fake app does not get access even if you type your password on its link.
+- **Internet servers only.** The cloud never connects to private networks (SSRF protection, every connection
+  is checked by IP). For a server on a restaurant's local network use the local version below.
+- **https only** to the server, sign-in rate limits, no redirects followed, no passwords or data in logs.
 
-### Claude Code, Cursor и другие клиенты
+### Claude Desktop — one click
+
+1. Download `iiko-mcp.mcpb` from [Releases](https://github.com/jecheck-io/iiko-mcp/releases/latest).
+2. Double-click the file — Claude Desktop offers to install the extension.
+3. Enter the server address (as in iikoOffice / Syrve Office, e.g. `https://my-rest.iiko.it`), login,
+   password and time zone.
+
+The password is kept in the system keychain and is sent only to your server. Works with a server on a
+private network too.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http iiko https://iiko-mcp.jecheck.io/mcp
+```
+
+Then run `/mcp`, pick `iiko` and sign in.
+
+### Local server for other MCP clients
+
+Requires Node.js 20+. Not on npm yet — build from source:
+
+```bash
+git clone https://github.com/jecheck-io/iiko-mcp.git && cd iiko-mcp
+npm ci && npm run build
+```
 
 ```json
 {
   "mcpServers": {
     "iiko": {
-      "command": "npx",
-      "args": ["-y", "iiko-mcp"],
+      "command": "node",
+      "args": ["/path/to/iiko-mcp/dist/stdio.js"],
       "env": {
         "IIKO_URL": "https://my-rest.iiko.it",
         "IIKO_LOGIN": "mcp",
@@ -68,31 +109,15 @@
 }
 ```
 
-Нужен Node.js 20+. Вместо пароля можно передать `IIKO_PASSWORD_SHA1` — SHA1-хэш пароля.
+Instead of the password you can pass `IIKO_PASSWORD_SHA1`, the SHA1 hash of the password.
 
-**Локальный сервер iiko.** Адрес можно указать с `http://` и портом, например `http://192.168.1.10:8080`.
-Если сервер работает по HTTPS с самоподписанным сертификатом, включите `IIKO_ALLOW_SELF_SIGNED=true`
-(в Claude Desktop — галочка «Allow self-signed certificate»): соединение останется зашифрованным, но подлинность
-сервера не проверяется, поэтому так стоит делать только внутри своей сети. Если подключиться не удаётся,
-сервер называет причину: не найден адрес, отказ в соединении, недоверенный сертификат, http вместо https.
+**Local server.** The address may use `http://` and a port, e.g. `http://192.168.1.10:8080`. If the server
+uses HTTPS with a self-signed certificate, set `IIKO_ALLOW_SELF_SIGNED=true` (in Claude Desktop — the
+"Allow self-signed certificate" checkbox): the connection stays encrypted but the server identity is not
+checked, so do this only inside your own network. If the connection fails, the server tells you why:
+address not found, connection refused, untrusted certificate, http instead of https.
 
-### С телефона и в браузере — облачная версия
-
-Ничего не нужно устанавливать. В claude.ai: **Настройки → Коннекторы → Добавить свой коннектор**, адрес
-`https://iiko-mcp.jecheck.io/mcp`. Откроется страница входа: адрес сервера iiko, логин и пароль. После этого коннектор
-работает в браузере и в мобильном приложении Claude. В ChatGPT — так же, через добавление своего MCP-сервера.
-
-Как устроено:
-- **Без регистрации и без базы данных.** После проверки входа в iiko данные для входа (адрес, логин, SHA1 пароля)
-  шифруются ключом сервиса (AES-256-GCM) и живут только внутри токена, который хранит Claude/ChatGPT. На сервере
-  их нет. Токен доступа живёт 1 час, обновления — 90 дней, каждый токен обновления одноразовый.
-- **Только известные приложения.** Код входа отправляется только в Claude, ChatGPT и локальные программы на вашем
-  компьютере — поддельное приложение не получит доступ, даже если вы введёте пароль по его ссылке.
-- **Только серверы iiko в интернете.** Облако не ходит во внутренние сети (защита от SSRF, проверка каждого
-  соединения по IP). Для сервера в локальной сети ресторана используйте локальную версию.
-- **Только https** до сервера iiko, лимиты попыток входа, отказ от перенаправлений, в логах нет паролей и данных.
-
-### Своё облако (Docker)
+### Your own cloud (Docker)
 
 ```bash
 docker build -t iiko-mcp .
@@ -102,43 +127,46 @@ docker run -d -p 127.0.0.1:8080:8080 \
   -e TRUST_PROXY=true iiko-mcp
 ```
 
-Сервис должен быть доступен по HTTPS на порту 443 (nginx или Caddy перед контейнером). Пример —
-`docker-compose.example.yml`. Для развёртывания внутри сети ресторана: `ALLOW_PRIVATE_NETWORKS=true`
-(и `ALLOW_HTTP_IIKO=true`, если у сервера iiko нет https). Другие MCP-клиенты: `EXTRA_REDIRECT_URIS`.
+The service must be reachable over HTTPS on port 443 (nginx or Caddy in front). See
+`docker-compose.example.yml`. Inside a restaurant network: `ALLOW_PRIVATE_NETWORKS=true`
+(and `ALLOW_HTTP_IIKO=true` if the server has no https). Other MCP clients: `EXTRA_REDIRECT_URIS`.
 
-## Пользователь iiko
+## The iiko / Syrve user
 
-Заведите в iikoOffice отдельного пользователя, например «MCP», с правами только на просмотр отчётов
-и документов. Так ассистент не сможет ничего изменить даже теоретически, а в журнале iiko будет видно его активность.
+Create a separate user in iikoOffice / Syrve Office, e.g. "MCP", with rights to view reports and documents
+only. Then the assistant cannot change anything even in theory, and its activity is visible in the server log.
 
-## Лицензия iiko API
+## API licence
 
-Каждое подключение к API iikoServer занимает слот лицензии API. Сервер входит только на время запроса
-и выходит через 15 секунд простоя, чтобы не мешать другим интеграциям. Если все слоты заняты, вы увидите
-понятное сообщение — повторите через минуту. Если на сервере нет лицензии API вообще, обратитесь к дилеру iiko.
+Every connection to the server API takes one API licence slot. The server signs in only for the time of a
+request and signs out after 15 seconds idle so it does not get in the way of other integrations. If all
+slots are busy you get a clear message — try again in a minute. If the server has no API licence at all,
+ask your iiko / Syrve dealer.
 
-## Безопасность
+## Security
 
-- **Только чтение.** Клиент обращается только к методам из белого списка (отчёты и справочники); методов,
-  которые меняют данные в iiko, в коде нет, это проверяется тестами.
-- Пароль и токен не попадают в адреса запросов и логи: вход — POST с формой, токен — в cookie.
-  Исключение — очень старые серверы iiko, которые не принимают вход POST: для них сервер повторяет вход старым
-  способом (GET), и хэш пароля попадает в журнал сервера iiko. iiko отключает этот способ 30.01.2027.
-- Перенаправления (redirect) не выполняются: пароль не может уйти на другой адрес.
-- Без телеметрии: сервер не отправляет никуда ничего, кроме запросов к вашему iiko.
-- Запросы идут к iiko строго по очереди, длинные периоды разбиваются по месяцам — как рекомендует iiko.
+- **Read-only.** The client calls only allowlisted methods (reports and catalogs); there are no methods
+  that change data, and tests check that.
+- The password and session token never go into URLs or logs: sign-in is a POST form, the token is a cookie.
+  Exception: very old servers that do not accept POST sign-in — for them the server retries the old way (GET),
+  and the password hash ends up in the server's access log. iiko turns that way off on 2027-01-30.
+- Redirects are not followed: the password cannot be sent to another address.
+- No telemetry: nothing is sent anywhere except requests to your server.
+- Requests go strictly one at a time, long periods are split by month — as iiko recommends.
 
-## Разработка
+Found a vulnerability? See [SECURITY.md](SECURITY.md).
+
+## Development
 
 ```bash
 npm install
-npm test            # модульные тесты, iiko не нужен
+npm test                     # unit tests, no iiko needed
 cp .env.example .env.local   # IIKO_URL, IIKO_LOGIN, IIKO_PASSWORD
-npx tsx scripts/e2e.ts       # прогон всех инструментов на вашем сервере (только чтение)
+npx tsx scripts/e2e.ts       # run every tool against your server (read-only)
 npm run build && npx @anthropic-ai/mcpb pack . release/iiko-mcp.mcpb
 ```
 
 ---
 
-Нужно не только видеть отклонения, но и закрывать их — ставить задачи управляющим, проверять точки
-по чек-листам, вести график и ХАССП? Посмотрите [jeCheck](https://jecheck.io).
+Want not just to see problems but to fix them — assign tasks to managers, audit locations with checklists,
+run schedules and HACCP logs? Take a look at [jeCheck](https://jecheck.io).

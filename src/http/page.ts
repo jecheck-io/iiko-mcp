@@ -10,10 +10,10 @@ export function pickLang(acceptLanguage: string | undefined, forced?: string | n
 
 const T = {
   ru: {
-    title: 'Подключение iiko',
-    lead: 'Введите данные для входа в iiko — так же, как в iikoOffice.',
+    title: 'Подключение iiko / Syrve',
+    lead: 'Введите данные для входа — так же, как в iikoOffice или Syrve Office.',
     access: 'Доступ к отчётам получит',
-    url: 'Адрес сервера iiko',
+    url: 'Адрес сервера iiko / Syrve',
     urlHint: 'Например, https://my-restaurant.iiko.it',
     login: 'Логин',
     password: 'Пароль',
@@ -21,11 +21,11 @@ const T = {
     submit: 'Подключить',
     readOnly: 'Только чтение: сервис не может ничего изменить в iiko.',
     store: 'Пароль не хранится у нас: после проверки он в зашифрованном виде остаётся только в токене подключения.',
-    user: 'Лучше завести в iikoOffice отдельного пользователя с правами только на отчёты.',
+    user: 'Лучше завести в iikoOffice или Syrve Office отдельного пользователя с правами только на отчёты.',
     open: 'Открытый код',
-    by: 'Неофициальный проект jeCheck, не связан с iiko.',
+    by: 'Неофициальный проект jeCheck, не связан с iiko и Syrve.',
     errors: {
-      bad_url: 'Не похоже на адрес сервера. Скопируйте его из окна входа iikoOffice.',
+      bad_url: 'Не похоже на адрес сервера. Скопируйте его из окна входа iikoOffice или Syrve Office.',
       http: 'Нужен адрес с https://. Облачная версия не отправляет пароль по незащищённому соединению.',
       private: 'Это адрес внутренней сети — из интернета до него не достучаться. Для такого сервера используйте локальную версию (расширение для Claude Desktop).',
       auth_failed: 'iiko не принял логин или пароль.',
@@ -34,17 +34,17 @@ const T = {
       permission_denied: 'У пользователя iiko нет прав на отчёты.',
       network: 'Не удалось связаться с сервером iiko',
       timeout: 'Сервер iiko не ответил вовремя.',
-      bad_response: 'По этому адресу отвечает не iikoServer. Проверьте адрес.',
+      bad_response: 'По этому адресу отвечает не сервер iiko / Syrve. Проверьте адрес.',
       rate: 'Слишком много попыток. Подождите несколько минут.',
       required: 'Заполните адрес, логин и пароль.',
       other: 'Не получилось подключиться',
     } as Record<string, string>,
   },
   en: {
-    title: 'Connect iiko',
-    lead: 'Enter your iiko sign-in details — the same as in iikoOffice.',
+    title: 'Connect iiko / Syrve',
+    lead: 'Enter your sign-in details — the same as in iikoOffice or Syrve Office.',
     access: 'Report access will be given to',
-    url: 'iiko server address',
+    url: 'iiko / Syrve server address',
     urlHint: 'For example, https://my-restaurant.iiko.it',
     login: 'Login',
     password: 'Password',
@@ -52,11 +52,11 @@ const T = {
     submit: 'Connect',
     readOnly: 'Read-only: the service cannot change anything in iiko.',
     store: 'We do not store your password: after the check it stays, encrypted, only inside the connection token.',
-    user: 'Better create a separate iikoOffice user with report rights only.',
+    user: 'Better create a separate iikoOffice / Syrve Office user with report rights only.',
     open: 'Open source',
-    by: 'Unofficial project by jeCheck, not affiliated with iiko.',
+    by: 'Unofficial project by jeCheck, not affiliated with iiko or Syrve.',
     errors: {
-      bad_url: 'This does not look like a server address. Copy it from the iikoOffice sign-in window.',
+      bad_url: 'This does not look like a server address. Copy it from the iikoOffice or Syrve Office sign-in window.',
       http: 'An https:// address is required. The cloud version never sends a password over an unencrypted connection.',
       private: 'This is a private network address, unreachable from the internet. Use the local version (Claude Desktop extension) for such a server.',
       auth_failed: 'iiko rejected the login or password.',
@@ -65,7 +65,7 @@ const T = {
       permission_denied: 'The iiko user has no rights for reports.',
       network: 'Could not reach the iiko server',
       timeout: 'The iiko server did not answer in time.',
-      bad_response: 'This address does not answer as an iikoServer. Check it.',
+      bad_response: 'This address does not answer as an iiko / Syrve server. Check it.',
       rate: 'Too many attempts. Wait a few minutes.',
       required: 'Fill in the address, login and password.',
       other: 'Could not connect',
@@ -142,7 +142,7 @@ export function messagePage(lang: Lang, title: string, text: string): string {
 export function landingPage(baseUrl: string, projectUrl: string): string {
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iiko MCP</title>
 <style>${STYLE}</style></head><body><main><h1>iiko MCP</h1>
-<p>Подключите iiko к Claude или ChatGPT: спрашивайте о выручке, фудкосте, удалениях и кассовых сменах обычными словами.</p>
+<p>Подключите iiko или Syrve к Claude: спрашивайте о выручке, фудкосте, удалениях и кассовых сменах обычными словами.</p>
 <p><b>Адрес коннектора:</b><br><code>${esc(baseUrl)}/mcp</code></p>
 <p class="muted">Claude: Настройки → Коннекторы → Добавить свой коннектор. Только чтение, без регистрации.</p>
 <p class="muted"><a href="https://jecheck.io/iiko-mcp">Инструкция</a> · <a href="${esc(projectUrl)}">открытый код</a> · неофициальный проект jeCheck</p></main></body></html>`;

@@ -75,8 +75,8 @@ export function registerReportTools(server: McpServer, getClient: GetClient) {
   server.registerTool(
     'saved_reports',
     {
-      title: 'Saved iikoOffice reports',
-      description: "Lists OLAP reports saved in the restaurant's iikoOffice (their names, type and fields). Run one with run_saved_report.",
+      title: 'Saved iikoOffice / Syrve Office reports',
+      description: "Lists OLAP reports saved in the restaurant's iikoOffice / Syrve Office (their names, type and fields). Run one with run_saved_report.",
       inputSchema: { search: z.string().optional().describe('Only reports whose name contains this text.') },
       annotations: { title: 'Saved reports', ...READ_ONLY },
     },
@@ -99,8 +99,8 @@ export function registerReportTools(server: McpServer, getClient: GetClient) {
   server.registerTool(
     'run_saved_report',
     {
-      title: 'Run a saved iikoOffice report',
-      description: 'Runs an OLAP report saved in iikoOffice (by its name or id) for a period of up to 31 days, optionally for some points.',
+      title: 'Run a saved iikoOffice / Syrve Office report',
+      description: 'Runs an OLAP report saved in iikoOffice / Syrve Office (by its name or id) for a period of up to 31 days, optionally for some points.',
       inputSchema: {
         name: z.string().describe('Report name as in saved_reports (exact or a unique part of it), or its id.'),
         date_from: dateFromArg,
@@ -173,7 +173,7 @@ export function registerReportTools(server: McpServer, getClient: GetClient) {
     {
       title: 'Custom OLAP report',
       description:
-        'Builds any OLAP report like in iikoOffice: up to 7 fields in total (iiko recommendation), period up to 31 days. ' +
+        'Builds any OLAP report like in iikoOffice / Syrve Office: up to 7 fields in total (iiko recommendation), period up to 31 days. ' +
         'Take field ids from olap_fields. By default (exclude_deleted=true) deleted orders and dishes are left out, as in iikoOffice sales; ' +
         'set exclude_deleted=false to include them (e.g. to study deletions).',
       inputSchema: {

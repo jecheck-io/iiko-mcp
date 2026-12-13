@@ -7,14 +7,15 @@ import { registerReportTools } from './tools/reports.js';
 import type { GetClient } from './tools/common.js';
 
 export const NAME = 'iiko-mcp';
-export const VERSION = '0.1.1';
+export const VERSION = '0.1.2';
 
-const INSTRUCTIONS = `Read-only access to a restaurant's iikoServer (iiko back office): sales, food cost, voids and discounts, cash shifts, purchases, stock and saved iikoOffice reports.
+const INSTRUCTIONS = `Read-only access to a restaurant's iikoServer (iiko back office; outside the CIS the same system is sold as Syrve — Syrve Server / Syrve Office, same API): sales, food cost, voids and discounts, cash shifts, purchases, stock and saved iikoOffice / Syrve Office reports.
+Call the system by the name the user uses (iiko or Syrve).
 Start with restaurant_info to learn today's date, points and stores. Dates are YYYY-MM-DD, inclusive.
 Prefer the ready-made tools; use saved_reports / run_saved_report for the restaurant's own reports and olap_fields + olap_report for anything else.
 iiko asks to keep periods short (a day, a week, at most a month for custom reports) and to run one request at a time; the tools already respect that.
 Answer in the user's language, lead with the conclusion, then the numbers.
-This is an unofficial open-source project by jeCheck (jecheck.io); it is not affiliated with iiko.`;
+This is an unofficial open-source project by jeCheck (jecheck.io); it is not affiliated with iiko or Syrve.`;
 
 export function createServer(getClient: GetClient): McpServer {
   const server = new McpServer({ name: NAME, version: VERSION, title: 'iiko MCP by jeCheck', websiteUrl: 'https://jecheck.io' }, { instructions: INSTRUCTIONS });

@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "iiko-mcp",
   "display_name": "iiko MCP (by jeCheck)",
-  "version": "0.1.1",
-  "description": "Ask Claude about your iiko restaurant: sales, food cost, voids, cash shifts, purchases and stock. Read-only.",
-  "long_description": "Open-source, read-only connector to iikoServer (iiko back office). Your login and password stay on this computer and are sent only to your iiko server. Unofficial project by jeCheck, not affiliated with iiko.",
+  "version": "0.1.2",
+  "description": "Ask Claude about your restaurant on iiko or Syrve: sales, food cost, voids, cash shifts, purchases and stock. Read-only.",
+  "long_description": "Open-source, read-only connector to iikoServer — the iiko back office, sold as Syrve outside the CIS (same API). Your login and password stay on this computer and are sent only to your server. Unofficial project by jeCheck, not affiliated with iiko or Syrve.",
   "author": {
     "name": "jeCheck",
     "url": "https://jecheck.io"
@@ -31,20 +31,20 @@
   "user_config": {
     "iiko_url": {
       "type": "string",
-      "title": "iiko server address",
-      "description": "As in iikoOffice, e.g. https://my-restaurant.iiko.it or http://192.168.1.10:8080 for a local server",
+      "title": "iiko / Syrve server address",
+      "description": "As in iikoOffice / Syrve Office, e.g. https://my-restaurant.iiko.it or http://192.168.1.10:8080 for a local server",
       "required": true
     },
     "iiko_login": {
       "type": "string",
-      "title": "iiko login",
-      "description": "Better a separate iiko user with report rights only.",
+      "title": "Login",
+      "description": "Better a separate user with report rights only.",
       "required": true
     },
     "iiko_password": {
       "type": "string",
-      "title": "iiko password",
-      "description": "Stored in your system keychain; sent only to your iiko server.",
+      "title": "Password",
+      "description": "Stored in your system keychain; sent only to your server.",
       "sensitive": true,
       "required": true
     },
@@ -106,11 +106,11 @@
     },
     {
       "name": "saved_reports",
-      "description": "Reports saved in iikoOffice"
+      "description": "Reports saved in iikoOffice / Syrve Office"
     },
     {
       "name": "run_saved_report",
-      "description": "Run a saved iikoOffice report"
+      "description": "Run a saved iikoOffice / Syrve Office report"
     },
     {
       "name": "olap_fields",
@@ -159,15 +159,16 @@
     }
   },
   "keywords": [
-    "iiko",
-    "restaurant",
-    "ресторан",
     "food cost",
-    "фудкост",
+    "iiko",
+    "jecheck",
     "olap",
-    "sales",
     "pos",
-    "jecheck"
+    "restaurant",
+    "sales",
+    "syrve",
+    "ресторан",
+    "фудкост"
   ],
   "repository": {
     "type": "git",

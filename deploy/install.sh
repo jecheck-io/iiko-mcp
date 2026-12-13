@@ -6,7 +6,7 @@ SRC=/tmp/iiko-deploy
 DOMAIN=iiko-mcp.jecheck.io
 CONF=/etc/nginx/vhosts/www-root/$DOMAIN.conf
 
-echo "== image"; docker load -i $SRC/iiko-mcp-0.1.1.tar.gz
+echo "== image"; docker load -i $SRC/iiko-mcp-0.1.2.tar.gz
 install -d -m 755 /opt/iiko-mcp /var/www/letsencrypt
 install -m 644 $SRC/compose.yml /opt/iiko-mcp/compose.yml
 if [ ! -f /opt/iiko-mcp/.env ]; then

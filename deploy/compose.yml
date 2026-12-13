@@ -1,7 +1,7 @@
 # /opt/iiko-mcp/compose.yml on the jeCheck server. Secrets live in /opt/iiko-mcp/.env (SECRET_KEYS=...).
 services:
   iiko-mcp:
-    image: iiko-mcp:0.1.1
+    image: iiko-mcp:0.1.2
     container_name: iiko-mcp
     restart: unless-stopped
     ports: ["127.0.0.1:8090:8080"]

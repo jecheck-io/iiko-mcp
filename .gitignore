@@ -1,0 +1,9 @@
+research/raw/
+node_modules/
+dist/
+research/iiko-docs/
+.env.local
+release/
+# internal notes, not for the public repo
+PLAN.md
+scripts/.*.tmp.ts

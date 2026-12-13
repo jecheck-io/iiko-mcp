@@ -1,0 +1,12 @@
+# Example: run behind your reverse proxy (nginx/Caddy) that terminates HTTPS on port 443.
+services:
+  iiko-mcp:
+    image: iiko-mcp:latest   # or build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      BASE_URL: https://iiko-mcp.example.com      # public https address, port 443
+      SECRET_KEYS: ${SECRET_KEYS}                 # openssl rand -base64 32; keep it secret, losing it logs everyone out
+      TRUST_PROXY: "true"                         # client IP from X-Forwarded-For (for rate limits)
+      # ALLOW_PRIVATE_NETWORKS: "true"            # only inside a restaurant network
+      # ALLOW_HTTP_IIKO: "true"                   # only if your iiko server has no https

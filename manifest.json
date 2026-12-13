@@ -1,0 +1,178 @@
+{
+  "manifest_version": "0.3",
+  "name": "iiko-mcp",
+  "display_name": "iiko MCP (by jeCheck)",
+  "version": "0.1.1",
+  "description": "Ask Claude about your iiko restaurant: sales, food cost, voids, cash shifts, purchases and stock. Read-only.",
+  "long_description": "Open-source, read-only connector to iikoServer (iiko back office). Your login and password stay on this computer and are sent only to your iiko server. Unofficial project by jeCheck, not affiliated with iiko.",
+  "author": {
+    "name": "jeCheck",
+    "url": "https://jecheck.io"
+  },
+  "homepage": "https://jecheck.io/iiko-mcp",
+  "license": "Apache-2.0",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/stdio.js"
+      ],
+      "env": {
+        "IIKO_URL": "${user_config.iiko_url}",
+        "IIKO_LOGIN": "${user_config.iiko_login}",
+        "IIKO_PASSWORD": "${user_config.iiko_password}",
+        "IIKO_TIMEZONE": "${user_config.timezone}",
+        "IIKO_ALLOW_SELF_SIGNED": "${user_config.allow_self_signed}"
+      }
+    }
+  },
+  "user_config": {
+    "iiko_url": {
+      "type": "string",
+      "title": "iiko server address",
+      "description": "As in iikoOffice, e.g. https://my-restaurant.iiko.it or http://192.168.1.10:8080 for a local server",
+      "required": true
+    },
+    "iiko_login": {
+      "type": "string",
+      "title": "iiko login",
+      "description": "Better a separate iiko user with report rights only.",
+      "required": true
+    },
+    "iiko_password": {
+      "type": "string",
+      "title": "iiko password",
+      "description": "Stored in your system keychain; sent only to your iiko server.",
+      "sensitive": true,
+      "required": true
+    },
+    "timezone": {
+      "type": "string",
+      "title": "Time zone",
+      "description": "For 'today' and 'yesterday', e.g. Europe/Moscow, Asia/Almaty, Asia/Tashkent",
+      "default": "Europe/Moscow",
+      "required": false
+    },
+    "allow_self_signed": {
+      "type": "boolean",
+      "title": "Allow self-signed certificate",
+      "description": "Only for a local iiko server with its own HTTPS certificate inside your network. The connection stays encrypted, but the server identity is not checked.",
+      "default": false,
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "restaurant_info",
+      "description": "Server, today's date, points and stores"
+    },
+    {
+      "name": "sales_summary",
+      "description": "Revenue, checks, average check, guests, food cost"
+    },
+    {
+      "name": "sales_compare",
+      "description": "Compare with previous period or last year"
+    },
+    {
+      "name": "top_dishes",
+      "description": "Best and worst dishes"
+    },
+    {
+      "name": "food_cost",
+      "description": "Food cost by group, dish, point"
+    },
+    {
+      "name": "payments",
+      "description": "Revenue by payment type"
+    },
+    {
+      "name": "voids_and_discounts",
+      "description": "Deleted dishes, discounts, returns"
+    },
+    {
+      "name": "cash_shifts",
+      "description": "Cash register shifts and differences"
+    },
+    {
+      "name": "purchases",
+      "description": "Purchases, price changes, write-offs"
+    },
+    {
+      "name": "stock",
+      "description": "Stock balances, negative balances"
+    },
+    {
+      "name": "saved_reports",
+      "description": "Reports saved in iikoOffice"
+    },
+    {
+      "name": "run_saved_report",
+      "description": "Run a saved iikoOffice report"
+    },
+    {
+      "name": "olap_fields",
+      "description": "Fields for custom reports"
+    },
+    {
+      "name": "olap_report",
+      "description": "Custom OLAP report"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "morning_report",
+      "description": "Утренний отчёт управляющего",
+      "text": "Сделай утренний отчёт по ресторану за вчера."
+    },
+    {
+      "name": "weekly_review",
+      "description": "Итоги недели по точкам",
+      "text": "Подведи итоги прошлой недели по точкам."
+    },
+    {
+      "name": "food_cost_review",
+      "description": "Разбор фудкоста за месяц",
+      "text": "Разбери фудкост за прошлый месяц."
+    },
+    {
+      "name": "loss_check",
+      "description": "Проверка на потери",
+      "text": "Проверь последние 14 дней на признаки потерь."
+    },
+    {
+      "name": "compare_points",
+      "description": "Сравнение точек",
+      "text": "Сравни все точки за прошлый месяц."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "keywords": [
+    "iiko",
+    "restaurant",
+    "ресторан",
+    "food cost",
+    "фудкост",
+    "olap",
+    "sales",
+    "pos",
+    "jecheck"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jecheck-io/iiko-mcp"
+  },
+  "support": "https://github.com/jecheck-io/iiko-mcp/issues",
+  "documentation": "https://jecheck.io/iiko-mcp"
+}

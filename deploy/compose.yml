@@ -1,0 +1,19 @@
+# /opt/iiko-mcp/compose.yml on the jeCheck server. Secrets live in /opt/iiko-mcp/.env (SECRET_KEYS=...).
+services:
+  iiko-mcp:
+    image: iiko-mcp:0.1.1
+    container_name: iiko-mcp
+    restart: unless-stopped
+    ports: ["127.0.0.1:8090:8080"]
+    env_file: .env
+    environment:
+      BASE_URL: https://iiko-mcp.jecheck.io
+      TRUST_PROXY: "true"
+      PROJECT_URL: https://github.com/jecheck-io/iiko-mcp
+    mem_limit: 512m
+    cpus: 1.0
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

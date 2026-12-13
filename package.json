@@ -1,0 +1,55 @@
+{
+  "name": "iiko-mcp",
+  "version": "0.1.1",
+  "description": "Open-source MCP server for iikoServer: ask Claude or ChatGPT about sales, food cost, voids and cash shifts. Read-only. By jeCheck.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "iiko-mcp": "dist/stdio.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/notices.mjs",
+    "dev": "tsx src/stdio.ts",
+    "probe": "tsx scripts/probe.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fast-xml-parser": "^5.12.1",
+    "undici": "^7.30.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "homepage": "https://jecheck.io/iiko-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jecheck-io/iiko-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jecheck-io/iiko-mcp/issues"
+  },
+  "author": "jeCheck (https://jecheck.io)",
+  "keywords": [
+    "chatgpt",
+    "claude",
+    "iiko",
+    "iikoserver",
+    "mcp",
+    "model-context-protocol",
+    "olap",
+    "restaurant"
+  ]
+}

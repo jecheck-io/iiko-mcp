@@ -1,0 +1,14 @@
+src/
+test/
+scripts/
+research/
+node_modules/
+release/
+.env*
+*.ts
+tsconfig.json
+package-lock.json
+PLAN.md
+.gitignore
+.mcpbignore
+dist/metafile-esm.json

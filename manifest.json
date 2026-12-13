@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "iiko-mcp",
   "display_name": "iiko MCP (by jeCheck)",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Ask Claude about your restaurant on iiko or Syrve: sales, food cost, voids, cash shifts, purchases and stock. Read-only.",
   "long_description": "Open-source, read-only connector to iikoServer — the iiko back office, sold as Syrve outside the CIS (same API). Your login and password stay on this computer and are sent only to your server. Unofficial project by jeCheck, not affiliated with iiko or Syrve.",
   "author": {
@@ -119,6 +119,34 @@
     {
       "name": "olap_report",
       "description": "Custom OLAP report"
+    },
+    {
+      "name": "staff_performance",
+      "description": "Sales by waiter or cashier"
+    },
+    {
+      "name": "busy_hours",
+      "description": "Busy and quiet hours by weekday"
+    },
+    {
+      "name": "kitchen_speed",
+      "description": "Guest wait, cooking and serving time"
+    },
+    {
+      "name": "deliveries",
+      "description": "Delivery orders and lateness"
+    },
+    {
+      "name": "sales_channels",
+      "description": "Dine-in, takeaway, delivery, aggregators"
+    },
+    {
+      "name": "labor_cost",
+      "description": "Hours, labour cost, labour %"
+    },
+    {
+      "name": "menu_engineering",
+      "description": "Stars, plowhorses, puzzles, dogs"
     }
   ],
   "prompts": [

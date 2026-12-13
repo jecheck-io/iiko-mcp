@@ -14,7 +14,7 @@ Ask Claude (or any AI assistant that supports MCP) about your restaurant in plai
 
 The server connects to **iikoServer** — the back office behind iikoOffice / iikoChain, sold as **Syrve**
 (Syrve Office, Syrve Server) outside the CIS — and **only reads** data: sales, food cost, voids and discounts,
-cash shifts, purchases, stock and your saved OLAP reports. iiko and Syrve share the same server API.
+cash shifts, purchases, stock, staff sales and hours, kitchen speed, deliveries and your saved OLAP reports. iiko and Syrve share the same server API.
 
 Free and open source (Apache-2.0; bundled library licences are in `THIRD_PARTY_NOTICES.md`).
 Unofficial project, not affiliated with iiko or Syrve. Made by [jeCheck](https://jecheck.io) — standards
@@ -39,6 +39,13 @@ Step-by-step guide: [jecheck.io/en/iiko-mcp](https://jecheck.io/en/iiko-mcp) · 
 | `cash_shifts` | Cash shifts: cash, cards, pay-ins/outs, differences, suspicious shifts |
 | `purchases` | Purchases by supplier and product, purchase price increases, write-off acts |
 | `stock` | Stock by store, negative balances |
+| `staff_performance` | Sales by waiter or cashier: average check, dishes per check, discounts, voids per person |
+| `busy_hours` | Average hour × weekday heat map: peak and quiet hours for staffing |
+| `kitchen_speed` | Guest wait, cooking and serving time, lateness — by location, kitchen, dish, hour (needs a kitchen display) |
+| `deliveries` | Delivery and pickup orders: late share, average delay, time on the road, by location, courier, zone |
+| `sales_channels` | Dine-in vs takeaway vs delivery vs aggregators, by order type, service mode, section |
+| `labor_cost` | Hours from clock-ins, labour cost and labour % of revenue, revenue per labour hour |
+| `menu_engineering` | Stars, plowhorses, puzzles and dogs: what to keep, reprice, promote or remove |
 | `saved_reports`, `run_saved_report` | Your saved iikoOffice / Syrve Office OLAP reports — run by name for any period |
 | `olap_fields`, `olap_report` | Any OLAP report, as in iikoOffice / Syrve Office |
 
@@ -135,6 +142,7 @@ The service must be reachable over HTTPS on port 443 (nginx or Caddy in front). 
 
 Create a separate user in iikoOffice / Syrve Office, e.g. "MCP", with rights to view reports and documents
 only. Then the assistant cannot change anything even in theory, and its activity is visible in the server log.
+For `labor_cost` the user also needs the right to view employee attendance; without it the other tools still work.
 
 ## API licence
 

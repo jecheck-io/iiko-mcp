@@ -22,7 +22,8 @@ describe('read-only guard', () => {
       ['POST', 'v2/reports/olap/columns'],
       ['GET', 'v2/reports/olap'],
       ['GET', 'suppliers'],
-      ['GET', 'employees/attendance'],
+      ['POST', 'employees/attendance'],
+      ['GET', 'employees/byId/1'],
       ['GET', 'corporation/terminals'],
     ]) expect(isAllowed(m, p), `${m} ${p}`).toBe(false);
   });

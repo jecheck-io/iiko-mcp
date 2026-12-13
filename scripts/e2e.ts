@@ -43,6 +43,21 @@ const calls: Array<[string, Record<string, unknown>]> = [
   ['olap_report', { report_type: 'DELIVERIES', group_by: ['Department'], values: ['DishDiscountSumInt', 'UniqOrderId'], date_from: d(7), date_to: d(1) }],
   ['sales_compare', { date_from: d(7), date_to: d(1), compare_to: 'previous_year' }],
   ['sales_compare', { date_from: d(7), date_to: d(1), compare_to: 'previous_year_date' }],
+  ['staff_performance', { date_from: d(7), date_to: d(1), limit: 8 }],
+  ['staff_performance', { date_from: d(7), date_to: d(1), role: 'cashier', sort_by: 'discount', by_point: true, limit: 8 }],
+  ['busy_hours', { date_from: d(28), date_to: d(1) }],
+  ['busy_hours', { date_from: d(28), date_to: d(1), metric: 'checks', points: ['AVE'] }],
+  ['kitchen_speed', { date_from: d(7), date_to: d(1) }],
+  ['kitchen_speed', { date_from: d(7), date_to: d(1), group_by: 'hour', min_dishes: 0 }],
+  ['deliveries', { date_from: d(7), date_to: d(1) }],
+  ['deliveries', { date_from: d(40), date_to: d(1), group_by: 'weekday', late_after_minutes: 5 }],
+  ['sales_channels', { date_from: d(7), date_to: d(1) }],
+  ['sales_channels', { date_from: d(7), date_to: d(1), group_by: ['point', 'order_type'], limit: 10 }],
+  ['labor_cost', { date_from: d(7), date_to: d(1) }],
+  ['labor_cost', { date_from: d(7), date_to: d(1), group_by: 'role', limit: 10 }],
+  ['labor_cost', { date_from: d(40), date_to: d(1), group_by: 'day', limit: 5 }],
+  ['menu_engineering', { date_from: d(30), date_to: d(1), limit: 4 }],
+  ['menu_engineering', { date_from: d(30), date_to: d(1), dish_group: 'гор', limit: 4 }],
 ];
 for (const [name, args] of calls) {
   if (only.length && !only.includes(name)) continue;

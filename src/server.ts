@@ -4,12 +4,15 @@ import { registerSalesTools } from './tools/sales.js';
 import { registerControlTools } from './tools/control.js';
 import { registerStockTools } from './tools/stock.js';
 import { registerReportTools } from './tools/reports.js';
+import { registerTeamTools } from './tools/team.js';
+import { registerServiceTools } from './tools/service.js';
+import { registerMenuTools } from './tools/menu.js';
 import type { GetClient } from './tools/common.js';
 
 export const NAME = 'iiko-mcp';
-export const VERSION = '0.1.2';
+export const VERSION = '0.2.0';
 
-const INSTRUCTIONS = `Read-only access to a restaurant's iikoServer (iiko back office; outside the CIS the same system is sold as Syrve — Syrve Server / Syrve Office, same API): sales, food cost, voids and discounts, cash shifts, purchases, stock and saved iikoOffice / Syrve Office reports.
+const INSTRUCTIONS = `Read-only access to a restaurant's iikoServer (iiko back office; outside the CIS the same system is sold as Syrve — Syrve Server / Syrve Office, same API): sales, food cost, menu engineering, sales by employee and channel, busy hours, kitchen speed, deliveries, hours and labour cost, voids and discounts, cash shifts, purchases, stock and saved iikoOffice / Syrve Office reports.
 Call the system by the name the user uses (iiko or Syrve).
 Start with restaurant_info to learn today's date, points and stores. Dates are YYYY-MM-DD, inclusive.
 Prefer the ready-made tools; use saved_reports / run_saved_report for the restaurant's own reports and olap_fields + olap_report for anything else.
@@ -23,6 +26,9 @@ export function createServer(getClient: GetClient): McpServer {
   registerSalesTools(server, getClient);
   registerControlTools(server, getClient);
   registerStockTools(server, getClient);
+  registerTeamTools(server, getClient);
+  registerServiceTools(server, getClient);
+  registerMenuTools(server, getClient);
   registerPrompts(server);
   return server;
 }

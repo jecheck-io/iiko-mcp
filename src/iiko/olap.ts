@@ -97,6 +97,11 @@ export interface OlapQuery {
   groupBy: string[];
   /** Only additive fields (sums and counts): long periods are split and summed. */
   sum: string[];
+  /**
+   * Average fields (e.g. Cooking.GuestWaitTime.Avg) → the additive field to weight them by (must be in sum).
+   * Month chunks are combined as a weighted average; rows where iiko has no value do not count.
+   */
+  avg?: Record<string, string>;
   filters?: Record<string, Filter>;
   period: Period;
   departments?: string[];
@@ -120,21 +125,36 @@ export async function olapSum(client: IikoClient, q: OlapQuery): Promise<Row[]> 
       buildSummary: 'false',
       groupByRowFields: q.groupBy,
       groupByColFields: [],
-      aggregateFields: q.sum,
+      aggregateFields: [...q.sum, ...Object.keys(q.avg ?? {})],
       filters,
     });
     for (const row of res.data ?? []) {
       const key = q.groupBy.map((f) => String(row[f] ?? '')).join('\u0001');
-      const acc = merged.get(key);
+      let acc = merged.get(key);
       if (!acc) {
-        merged.set(key, { ...row });
-        continue;
+        merged.set(key, (acc = { ...row }));
+        for (const f of q.sum) acc[f] = num(row[f]);
+      } else {
+        for (const f of q.sum) acc[f] = num(acc[f]) + num(row[f]);
       }
-      for (const f of q.sum) acc[f] = num(acc[f]) + num(row[f]);
+      for (const [f, w] of Object.entries(q.avg ?? {})) {
+        if (row[f] === null || row[f] === undefined || row[f] === '') continue;
+        acc['\u0000s:' + f] = num(acc['\u0000s:' + f]) + num(row[f]) * num(row[w]);
+        acc['\u0000w:' + f] = num(acc['\u0000w:' + f]) + num(row[w]);
+      }
     }
     await q.onProgress?.(++done, parts.length);
   }
-  return [...merged.values()];
+  const out = [...merged.values()];
+  for (const row of out) {
+    for (const f of Object.keys(q.avg ?? {})) {
+      const w = num(row['\u0000w:' + f]);
+      row[f] = w ? num(row['\u0000s:' + f]) / w : null;
+      delete row['\u0000s:' + f];
+      delete row['\u0000w:' + f];
+    }
+  }
+  return out;
 }
 
 /** Runs one OLAP request as is (used for saved reports and the advanced tool). */

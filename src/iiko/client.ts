@@ -45,6 +45,8 @@ const READ_PATHS: Array<{ method: 'GET' | 'POST'; re: RegExp }> = [
   { method: 'GET', re: /^v2\/entities\/products\/list$/ },
   { method: 'GET', re: /^v2\/entities\/list$/ }, // measure units
   { method: 'GET', re: /^employees$/ }, // names of shift managers (optional)
+  { method: 'GET', re: /^employees\/attendance$/ }, // clock-ins: hours worked
+  { method: 'GET', re: /^employees\/roles$/ }, // job roles and their hourly rates
 ];
 
 export function isAllowed(method: string, path: string): boolean {

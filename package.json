@@ -1,6 +1,6 @@
 {
   "name": "iiko-mcp",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Open-source MCP server for iiko and Syrve (iikoServer / Syrve Server): ask Claude about sales, food cost, voids and cash shifts. Read-only. By jeCheck.",
   "type": "module",
   "license": "Apache-2.0",

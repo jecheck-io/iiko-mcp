@@ -13,6 +13,8 @@ export const SALES_GROUPS = {
   weekday: 'DayOfWeekOpen',
   hour: 'HourOpen',
   order_type: 'OrderType',
+  service_mode: 'OrderServiceType',
+  section: 'RestaurantSection',
   payment_type: 'PayTypes',
   waiter: 'OrderWaiter.Name',
   cashier: 'Cashier',

@@ -11,6 +11,10 @@
   },
   "homepage": "https://jecheck.io/iiko-mcp",
   "license": "Apache-2.0",
+  "icon": "icon.png",
+  "privacy_policies": [
+    "https://github.com/jecheck-io/iiko-mcp/blob/main/PRIVACY.md"
+  ],
   "server": {
     "type": "node",
     "entry_point": "dist/stdio.js",

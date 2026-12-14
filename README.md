@@ -164,6 +164,12 @@ ask your iiko / Syrve dealer.
 
 Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
+## Privacy and support
+
+- Privacy policy: [PRIVACY.md](PRIVACY.md). In short: no accounts, no database, no analytics; your iiko
+  credentials live only inside encrypted tokens kept by your AI app.
+- Support: **support@jecheck.io** (subject "iiko-mcp") or [GitHub Issues](https://github.com/jecheck-io/iiko-mcp/issues).
+
 ## Development
 
 ```bash

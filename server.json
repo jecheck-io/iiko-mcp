@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jecheck-io/iiko-mcp",
+  "title": "iiko MCP (by jeCheck)",
+  "description": "Read-only iiko / Syrve back office for AI: sales, food cost, voids, staff, stock. By jeCheck.",
+  "repository": {
+    "url": "https://github.com/jecheck-io/iiko-mcp",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/jecheck-io/iiko-mcp/releases/download/v0.2.0/iiko-mcp.mcpb",
+      "version": "0.2.0",
+      "fileSha256": "34dbb4f3331ea269d7c75f59e6e1383d41d0a555dab88819f352f7dcfcdfc1fc",
+      "transport": { "type": "stdio" }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://iiko-mcp.jecheck.io/mcp"
+    }
+  ]
+}
